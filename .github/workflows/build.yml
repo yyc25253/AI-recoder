@@ -18,8 +18,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'   # 与你项目 AGP 8.1.4 兼容
 
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
@@ -37,10 +44,5 @@ jobs:
           name: "录音机 v${{ github.run_number }}"
           files: app/build/outputs/apk/debug/app-debug.apk
           generate_release_notes: true
-          body: |
-            🎙️ **Android 录音机** 自动构建产物
-
-            - Commit: `${{ github.sha }}`
-            - 构建时间: ${{ github.run_started_at }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
